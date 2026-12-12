@@ -1,0 +1,4 @@
+captures/
+*.penpot
+node_modules/
+__pycache__/

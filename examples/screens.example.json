@@ -1,0 +1,29 @@
+{
+  "baseUrl": "http://127.0.0.1:3000",
+  "viewport": { "width": 1440, "height": 900 },
+  "settleMs": 900,
+  "login": {
+    "path": "/login",
+    "usernameLabel": "username",
+    "passwordLabel": "^password",
+    "submitName": "sign in"
+  },
+  "screens": [
+    { "id": "login", "name": "Login", "path": "/login" },
+    { "id": "home", "name": "Home", "path": "/", "user": { "username": "demo", "password": "demo-password" } },
+    {
+      "id": "settings-saved",
+      "name": "Settings · saved state",
+      "path": "/settings",
+      "user": { "username": "demo", "password": "demo-password" },
+      "steps": [
+        { "action": "fill", "label": "display name", "value": "Demo User" },
+        { "action": "select", "nth": 0, "optionLabel": "English" },
+        { "action": "check", "role": "radio", "name": "dark theme" },
+        { "action": "click", "role": "button", "name": "save" },
+        { "action": "waitFor", "selector": "[role=status]" },
+        { "action": "wait", "ms": 600 }
+      ]
+    }
+  ]
+}
